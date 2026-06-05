@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muse Community</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#0B0B0F;
+--bg2:#111118;
+--bg3:#18181f;
+--surface:#1e1e28;
+--surface2:#252530;
+--muse:#c5b3d7;
+--epy:#f3704e;
+--poly:#9fcee3;
+--taly:#e7e867;
+--text:#f0edf5;
+--text2:#9e97ae;
+--text3:#5a5468;
+--border:rgba(197,179,215,0.12);
+--border2:rgba(197,179,215,0.06);
+--radius:12px;
+--radius-lg:20px;
+}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;min-height:100vh}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
+
+/* Grain */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.4}
+
+/* Floating orbs */
+.orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;opacity:0.12;animation:float 8s ease-in-out infinite}
+.orb1{width:400px;height:400px;background:var(--muse);top:-100px;right:-100px;animation-delay:0s}
+.orb2{width:300px;height:300px;background:var(--epy);bottom:20%;left:-80px;animation-delay:-3s}
+.orb3{width:250px;height:250px;background:var(--poly);bottom:-50px;right:20%;animation-delay:-5s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:20px 40px;background:rgba(11,11,15,0.7);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2)}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--muse);font-weight:300;letter-spacing:0.02em}
+.nav-logo svg{width:28px;height:28px}
+.nav-links{display:flex;gap:6px}
+.nav-link{padding:8px 16px;border-radius:8px;color:var(--text2);font-size:13px;cursor:pointer;transition:all 0.2s;letter-spacing:0.04em;text-transform:uppercase;font-weight:400}
+.nav-link:hover,.nav-link.active{color:var(--text);background:var(--surface)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.avatar-sm{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--muse),var(--epy));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--bg);cursor:pointer;border:2px solid transparent;transition:border-color 0.2s}
+.avatar-sm:hover{border-color:var(--muse)}
+.btn-ghost{padding:8px 18px;border:1px solid var(--border);border-radius:8px;color:var(--text2);font-size:13px;cursor:pointer;transition:all 0.2s;background:transparent;font-family:'DM Sans',sans-serif;letter-spacing:0.04em;text-transform:uppercase}
+.btn-ghost:hover{border-color:var(--muse);color:var(--muse)}
+.btn-primary{padding:8px 20px;border-radius:8px;background:var(--muse);color:var(--bg);font-size:13px;cursor:pointer;transition:all 0.2s;border:none;font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:0.04em;text-transform:uppercase}
+.btn-primary:hover{opacity:0.85;transform:translateY(-1px)}
+
+/* Pages */
+.page{display:none;min-height:100vh;padding-top:80px;position:relative;z-index:1}
+.page.active{display:block}
+
+/* HOME */
+.hero{padding:100px 40px 80px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.hero-left h1{font-size:clamp(48px,6vw,84px);font-weight:300;line-height:1.05;letter-spacing:-0.02em;margin-bottom:24px;color:var(--text)}
+.hero-left h1 em{font-style:italic;color:var(--muse)}
+.hero-left p{font-size:16px;color:var(--text2);line-height:1.7;max-width:440px;margin-bottom:36px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn-large{padding:14px 32px;border-radius:10px;font-size:14px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;font-family:'DM Sans',sans-serif;font-weight:500}
+.btn-large.primary{background:var(--muse);color:var(--bg);border:none}
+.btn-large.primary:hover{opacity:0.85;transform:translateY(-2px);box-shadow:0 20px 60px rgba(197,179,215,0.25)}
+.btn-large.outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-large.outline:hover{border-color:var(--muse);color:var(--muse)}
+
+.hero-right{position:relative;height:480px}
+.hero-card{position:absolute;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:all 0.4s}
+.hero-card:nth-child(1){width:220px;top:0;right:80px;transform:rotate(-3deg)}
+.hero-card:nth-child(2){width:200px;top:140px;right:0;transform:rotate(2deg)}
+.hero-card:nth-child(3){width:210px;top:260px;right:120px;transform:rotate(-1deg)}
+.hero-card:hover{transform:rotate(0) translateY(-5px)!important;z-index:10;box-shadow:0 30px 80px rgba(0,0,0,0.5)}
+.card-artwork{height:140px;background:linear-gradient(135deg,var(--surface),var(--bg3));display:flex;align-items:center;justify-content:center;font-size:48px;overflow:hidden}
+.card-info{padding:14px}
+.card-info h4{font-size:13px;font-weight:500;margin-bottom:4px}
+.card-info p{font-size:11px;color:var(--text3)}
+.card-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:4px;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;margin-top:6px}
+
+/* Dashboard / Feed */
+.dashboard{max-width:1200px;margin:0 auto;padding:40px 40px;display:grid;grid-template-columns:1fr 320px;gap:40px}
+.feed-section h2{font-size:32px;font-weight:300;margin-bottom:8px}
+.feed-section>p{color:var(--text2);font-size:14px;margin-bottom:32px}
+.feed-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.feed-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all 0.3s}
+.feed-card:hover{transform:translateY(-3px);border-color:var(--border2);box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+.feed-card.large{grid-column:1/-1}
+.feed-artwork{height:200px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;overflow:hidden}
+.feed-artwork.large{height:280px}
+.feed-artwork-bg{position:absolute;inset:0;opacity:0.15}
+.feed-card-body{padding:20px}
+.feed-card-body h3{font-size:18px;font-weight:400;margin-bottom:6px;font-family:'Cormorant Garamond',serif}
+.feed-card-body p{font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.5}
+.feed-card-meta{display:flex;align-items:center;justify-content:space-between}
+.feed-user{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2)}
+.feed-user-avatar{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500}
+.feed-actions{display:flex;gap:12px}
+.feed-action{font-size:12px;color:var(--text3);cursor:pointer;transition:color 0.2s;background:none;border:none;font-family:'DM Sans',sans-serif}
+.feed-action:hover{color:var(--muse)}
+
+/* Sidebar */
+.sidebar{display:flex;flex-direction:column;gap:20px}
+.sidebar-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px}
+.sidebar-card h3{font-size:14px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text2);margin-bottom:16px}
+.challenge-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border2);cursor:pointer;transition:opacity 0.2s}
+.challenge-item:last-child{border-bottom:none}
+.challenge-item:hover{opacity:0.7}
+.challenge-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.challenge-item-text{flex:1}
+.challenge-item-text h4{font-size:13px;font-weight:500;margin-bottom:2px}
+.challenge-item-text p{font-size:11px;color:var(--text3)}
+.challenge-days{font-size:11px;color:var(--text3)}
+
+.insight-card{display:flex;gap:12px;padding:12px;background:var(--bg3);border-radius:var(--radius);margin-bottom:10px}
+.insight-card:last-child{margin-bottom:0}
+.insight-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.insight-card p{font-size:12px;color:var(--text2);line-height:1.5}
+.insight-card span{font-size:11px;color:var(--text3)}
+
+/* Companion pages */
+.companion-hero{padding:100px 40px 60px;text-align:center;position:relative;overflow:hidden}
+.companion-hero h1{font-size:clamp(60px,10vw,140px);font-weight:300;font-style:italic;margin-bottom:20px;line-height:1}
+.companion-hero p{font-size:18px;color:var(--text2);max-width:560px;margin:0 auto 40px;line-height:1.7}
+.companion-bg-orb{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;filter:blur(120px);opacity:0.08;z-index:-1}
+.companion-content{max-width:1200px;margin:0 auto;padding:0 40px 80px}
+.companion-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:60px}
+.companion-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;transition:all 0.3s}
+.companion-card:hover{transform:translateY(-3px);border-color:rgba(197,179,215,0.2)}
+.companion-card h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;margin-bottom:8px}
+.companion-card p{font-size:13px;color:var(--text2);line-height:1.6}
+.companion-stat{font-size:32px;font-weight:300;font-family:'Cormorant Garamond',serif;margin-bottom:4px}
+
+/* Challenges */
+.challenges-page{max-width:1200px;margin:0 auto;padding:60px 40px}
+.page-header{margin-bottom:60px}
+.page-header h1{font-size:clamp(40px,5vw,64px);font-weight:300;margin-bottom:16px}
+.page-header p{font-size:16px;color:var(--text2);max-width:500px;line-height:1.7}
+.challenges-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.challenge-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all 0.3s}
+.challenge-card:hover{transform:translateY(-5px);box-shadow:0 30px 80px rgba(0,0,0,0.4)}
+.challenge-card-top{height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.challenge-card-top .big-letter{font-family:'Cormorant Garamond',serif;font-size:120px;font-weight:300;font-style:italic;opacity:0.15;position:absolute;line-height:1;bottom:-10px}
+.challenge-badge{padding:6px 14px;border-radius:6px;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;font-weight:500;z-index:1}
+.challenge-card-body{padding:24px}
+.challenge-card-body h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;margin-bottom:8px}
+.challenge-card-body p{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:20px}
+.challenge-meta{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--text3)}
+.challenge-submissions{display:flex;align-items:center;gap:-6px}
+.sub-avatar{width:24px;height:24px;border-radius:50%;border:2px solid var(--surface);margin-left:-6px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500}
+.sub-avatar:first-child{margin-left:0}
+
+/* Discover */
+.discover-page{max-width:1200px;margin:0 auto;padding:60px 40px}
+.discover-filters{display:flex;gap:8px;margin-bottom:40px;flex-wrap:wrap}
+.filter-pill{padding:8px 20px;border-radius:20px;border:1px solid var(--border);font-size:12px;text-transform:uppercase;letter-spacing:0.06em;cursor:pointer;transition:all 0.2s;color:var(--text2);background:transparent}
+.filter-pill:hover,.filter-pill.active{background:var(--muse);color:var(--bg);border-color:var(--muse)}
+.discover-masonry{columns:3;gap:20px}
+.discover-item{break-inside:avoid;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px;cursor:pointer;transition:all 0.3s}
+.discover-item:hover{transform:translateY(-3px);border-color:rgba(197,179,215,0.2)}
+.discover-artwork{background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:40px;position:relative;overflow:hidden}
+.discover-artwork-bg{position:absolute;inset:0}
+.discover-info{padding:16px}
+.discover-info h4{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;margin-bottom:4px}
+.discover-info p{font-size:12px;color:var(--text2)}
+
+/* Profile */
+.profile-page{max-width:1000px;margin:0 auto;padding:60px 40px}
+.profile-header{display:flex;align-items:flex-start;gap:40px;margin-bottom:60px}
+.profile-avatar{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--muse),var(--epy));display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:300;color:var(--bg);flex-shrink:0;font-family:'Cormorant Garamond',serif}
+.profile-info h1{font-size:36px;font-weight:300;margin-bottom:8px}
+.profile-info p{font-size:14px;color:var(--text2);line-height:1.6;max-width:400px;margin-bottom:16px}
+.profile-meta{display:flex;gap:24px}
+.profile-stat{text-align:center}
+.profile-stat strong{display:block;font-size:22px;font-weight:300;font-family:'Cormorant Garamond',serif}
+.profile-stat span{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em}
+.companion-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:12px;border:1px solid;margin-bottom:16px;text-transform:uppercase;letter-spacing:0.06em}
+.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.profile-work{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all 0.3s;aspect-ratio:1}
+.profile-work:hover{transform:scale(1.02);border-color:var(--border2)}
+.profile-work-inner{height:100%;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative;overflow:hidden}
+
+/* Upload */
+.upload-page{max-width:700px;margin:0 auto;padding:60px 40px}
+.upload-page h1{font-size:48px;font-weight:300;margin-bottom:8px}
+.upload-page>p{font-size:15px;color:var(--text2);margin-bottom:40px}
+.upload-zone{border:1px dashed var(--border);border-radius:var(--radius-lg);padding:60px;text-align:center;cursor:pointer;transition:all 0.3s;margin-bottom:32px}
+.upload-zone:hover{border-color:var(--muse);background:rgba(197,179,215,0.03)}
+.upload-zone-icon{font-size:40px;margin-bottom:16px}
+.upload-zone h3{font-size:18px;font-weight:300;margin-bottom:8px}
+.upload-zone p{font-size:13px;color:var(--text3)}
+.upload-type-select{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:32px}
+.type-option{border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center;cursor:pointer;transition:all 0.2s}
+.type-option:hover,.type-option.selected{border-color:var(--muse);background:rgba(197,179,215,0.06)}
+.type-option-icon{font-size:24px;margin-bottom:8px}
+.type-option p{font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text2)}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text2);margin-bottom:8px}
+.form-input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:300;outline:none;transition:border-color 0.2s}
+.form-input:focus{border-color:var(--muse)}
+.form-input::placeholder{color:var(--text3)}
+textarea.form-input{resize:vertical;min-height:100px}
+.companion-select{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.comp-opt{border:1px solid var(--border);border-radius:var(--radius);padding:12px;text-align:center;cursor:pointer;transition:all 0.2s;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text2)}
+.comp-opt:hover{border-color:var(--text2)}
+.comp-opt.epy.selected{border-color:var(--epy);color:var(--epy);background:rgba(243,112,78,0.08)}
+.comp-opt.poly.selected{border-color:var(--poly);color:var(--poly);background:rgba(159,206,227,0.08)}
+.comp-opt.taly.selected{border-color:var(--taly);color:var(--taly);background:rgba(231,232,103,0.08)}
+
+/* Login */
+.login-page{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 80px);padding:40px}
+.login-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:48px;width:100%;max-width:440px}
+.login-card h1{font-size:40px;font-weight:300;margin-bottom:6px;text-align:center}
+.login-card>p{font-size:14px;color:var(--text2);text-align:center;margin-bottom:36px}
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--text3);font-size:12px;text-transform:uppercase;letter-spacing:0.06em}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.btn-google{width:100%;padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:transparent;color:var(--text2);font-size:14px;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px}
+.btn-google:hover{border-color:var(--text2);color:var(--text)}
+.btn-submit{width:100%;padding:14px;border-radius:var(--radius);background:var(--muse);color:var(--bg);font-size:14px;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:0.04em;transition:all 0.2s}
+.btn-submit:hover{opacity:0.85}
+.login-switch{text-align:center;font-size:13px;color:var(--text3);margin-top:20px}
+.login-switch a{color:var(--muse);cursor:pointer;text-decoration:none}
+
+/* Separator */
+.section-title{font-size:13px;text-transform:uppercase;letter-spacing:0.12em;color:var(--text3);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border2)}
+
+/* Muse logo SVG */
+.muse-logo-text{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;letter-spacing:0.02em;color:var(--muse)}
+
+/* Tag */
+.tag{display:inline-block;padding:3px 10px;border-radius:4px;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;font-weight:500}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--surface2);border-radius:2px}
+
+/* Transitions */
+.page{animation:fadeIn 0.4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* Mobile */
+@media(max-width:768px){
+.hero{grid-template-columns:1fr;padding:60px 20px}
+.hero-right{display:none}
+.dashboard{grid-template-columns:1fr;padding:20px}
+.feed-grid{grid-template-columns:1fr}
+.challenges-grid{grid-template-columns:1fr}
+.companion-grid{grid-template-columns:1fr}
+.discover-masonry{columns:1}
+nav{padding:16px 20px}
+.nav-links{display:none}
+.challenges-page,.discover-page,.profile-page,.upload-page{padding:40px 20px}
+}
+
+/* Notification dot */
+.notif-dot{width:6px;height:6px;border-radius:50%;background:var(--epy);position:absolute;top:6px;right:6px}
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <svg viewBox="0 0 28 28" fill="none">
+      <ellipse cx="14" cy="14" rx="12" ry="11" stroke="#c5b3d7" stroke-width="1.5"/>
+      <path d="M14 7 L14 21 M8 11 L20 17 M8 17 L20 11" stroke="#c5b3d7" stroke-width="1" opacity="0.5"/>
+      <circle cx="14" cy="14" r="3" fill="#c5b3d7"/>
+    </svg>
+    <span class="muse-logo-text">muse</span>
+  </div>
+  <div class="nav-links">
+    <div class="nav-link active" id="nav-home" onclick="showPage('home')">Home</div>
+    <div class="nav-link" id="nav-discover" onclick="showPage('discover')">Discover</div>
+    <div class="nav-link" id="nav-challenges" onclick="showPage('challenges')">Challenges</div>
+    <div class="nav-link" id="nav-epy" onclick="showPage('epy')">Epy</div>
+    <div class="nav-link" id="nav-poly" onclick="showPage('poly')">Poly</div>
+    <div class="nav-link" id="nav-taly" onclick="showPage('taly')">Taly</div>
+  </div>
+  <div class="nav-right">
+    <div class="btn-ghost" onclick="showPage('upload')">+ Create</div>
+    <div style="position:relative;cursor:pointer" onclick="showPage('profile')">
+      <div class="avatar-sm">A</div>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="section-title" style="margin-bottom:32px">A digital atelier</div>
+      <h1>Where creators<br>meet their <em>Muse</em></h1>
+      <p>A creative ecosystem for musicians, artists and performers. Share your work, join monthly challenges, and connect with your companion.</p>
+      <div class="hero-ctas">
+        <button class="btn-large primary" onclick="showPage('discover')">Explore the community</button>
+        <button class="btn-large outline" onclick="showPage('login')">Join free</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="card-artwork" style="background:linear-gradient(135deg,rgba(243,112,78,0.2),rgba(11,11,15,0.8))">🎵</div>
+        <div class="card-info">
+          <h4>Midnight Resonance</h4>
+          <p>by @marlene.v</p>
+          <div class="card-tag" style="background:rgba(243,112,78,0.12);color:var(--epy)">♪ epy challenge</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="card-artwork" style="background:linear-gradient(135deg,rgba(159,206,227,0.2),rgba(11,11,15,0.8))">🎨</div>
+        <div class="card-info">
+          <h4>Liminal Space #3</h4>
+          <p>by @soren.h</p>
+          <div class="card-tag" style="background:rgba(159,206,227,0.12);color:var(--poly)">◈ poly pick</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="card-artwork" style="background:linear-gradient(135deg,rgba(231,232,103,0.2),rgba(11,11,15,0.8))">🎭</div>
+        <div class="card-info">
+          <h4>The Weight of Air</h4>
+          <p>by @celeste.m</p>
+          <div class="card-tag" style="background:rgba(231,232,103,0.12);color:var(--taly)">✦ taly featured</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard feed -->
+  <div class="dashboard">
+    <div class="feed-section">
+      <div class="section-title">Your curated feed</div>
+      <div class="feed-grid">
+        <div class="feed-card large" onclick="">
+          <div class="feed-artwork large" style="background:linear-gradient(135deg,rgba(243,112,78,0.15),rgba(197,179,215,0.05),var(--bg3))">
+            <div class="feed-artwork-bg" style="background:radial-gradient(circle at 30% 50%,rgba(243,112,78,0.25),transparent 60%)"></div>
+            <span style="font-size:72px;position:relative">🎵</span>
+          </div>
+          <div class="feed-card-body">
+            <div class="tag" style="background:rgba(243,112,78,0.12);color:var(--epy);margin-bottom:10px">Music · Epy</div>
+            <h3>Midnight Resonance — an ambient study in grief and gratitude</h3>
+            <p>A 7-minute original composition exploring the tension between loss and presence. Recorded late 2024.</p>
+            <div class="feed-card-meta">
+              <div class="feed-user">
+                <div class="feed-user-avatar" style="background:rgba(243,112,78,0.2);color:var(--epy)">M</div>
+                marlene.v
+              </div>
+              <div class="feed-actions">
+                <button class="feed-action" onclick="event.stopPropagation()">♡ 142</button>
+                <button class="feed-action" onclick="event.stopPropagation()">◎ 23</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feed-card">
+          <div class="feed-artwork" style="background:linear-gradient(135deg,rgba(159,206,227,0.15),var(--bg3))">
+            <div class="feed-artwork-bg" style="background:radial-gradient(circle at 70% 30%,rgba(159,206,227,0.3),transparent 60%)"></div>
+            <span style="position:relative">🎨</span>
+          </div>
+          <div class="feed-card-body">
+            <div class="tag" style="background:rgba(159,206,227,0.1);color:var(--poly);margin-bottom:8px">Visual · Poly</div>
+            <h3>Liminal Space #3</h3>
+            <p>Light study — diffused noon, urban interior.</p>
+            <div class="feed-card-meta">
+              <div class="feed-user"><div class="feed-user-avatar" style="background:rgba(159,206,227,0.2);color:var(--poly)">S</div>soren.h</div>
+              <div class="feed-actions"><button class="feed-action">♡ 89</button><button class="feed-action">◎ 7</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="feed-card">
+          <div class="feed-artwork" style="background:linear-gradient(135deg,rgba(231,232,103,0.12),var(--bg3))">
+            <div class="feed-artwork-bg" style="background:radial-gradient(circle at 50% 70%,rgba(231,232,103,0.25),transparent 60%)"></div>
+            <span style="position:relative">🎭</span>
+          </div>
+          <div class="feed-card-body">
+            <div class="tag" style="background:rgba(231,232,103,0.1);color:var(--taly);margin-bottom:8px">Performance · Taly</div>
+            <h3>The Weight of Air</h3>
+            <p>Three-minute monologue, improvised structure.</p>
+            <div class="feed-card-meta">
+              <div class="feed-user"><div class="feed-user-avatar" style="background:rgba(231,232,103,0.2);color:var(--taly)">C</div>celeste.m</div>
+              <div class="feed-actions"><button class="feed-action">♡ 211</button><button class="feed-action">◎ 18</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-card">
+        <h3 class="section-title" style="font-size:11px">This Month's Challenges</h3>
+        <div class="challenge-item" onclick="showPage('challenges')">
+          <div class="challenge-dot" style="background:var(--epy)"></div>
+          <div class="challenge-item-text">
+            <h4>Epy: Frequency of Longing</h4>
+            <p>Music · 47 submissions</p>
+          </div>
+          <div class="challenge-days">9d left</div>
+        </div>
+        <div class="challenge-item" onclick="showPage('challenges')">
+          <div class="challenge-dot" style="background:var(--poly)"></div>
+          <div class="challenge-item-text">
+            <h4>Poly: Shadow & Light</h4>
+            <p>Visual · 31 submissions</p>
+          </div>
+          <div class="challenge-days">9d left</div>
+        </div>
+        <div class="challenge-item" onclick="showPage('challenges')">
+          <div class="challenge-dot" style="background:var(--taly)"></div>
+          <div class="challenge-item-text">
+            <h4>Taly: Before the Storm</h4>
+            <p>Performance · 22 submissions</p>
+          </div>
+          <div class="challenge-days">9d left</div>
+        </div>
+        <button class="btn-ghost" style="width:100%;margin-top:16px;font-size:12px" onclick="showPage('challenges')">View all challenges →</button>
+      </div>
+
+      <div class="sidebar-card">
+        <h3 class="section-title" style="font-size:11px">Muse Insights</h3>
+        <div class="insight-card">
+          <div class="insight-icon" style="background:rgba(243,112,78,0.15)">♪</div>
+          <div>
+            <p style="color:var(--epy)">Epy noticed your rhythm consistency improving over the last three uploads.</p>
+            <span>2 days ago</span>
+          </div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-icon" style="background:rgba(197,179,215,0.15)">✦</div>
+          <div>
+            <p>Your work is resonating — 3 creators saved your last piece.</p>
+            <span>5 days ago</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <h3 class="section-title" style="font-size:11px">Featured Creators</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="showPage('profile')">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--muse),var(--epy));display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--bg);font-weight:500">M</div>
+            <div style="flex:1"><div style="font-size:13px">marlene.v</div><div style="font-size:11px;color:var(--text3)">Music · Epy</div></div>
+            <div class="tag" style="background:rgba(243,112,78,0.1);color:var(--epy)">Follow</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;cursor:pointer">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--poly),var(--muse));display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--bg);font-weight:500">S</div>
+            <div style="flex:1"><div style="font-size:13px">soren.h</div><div style="font-size:11px;color:var(--text3)">Visual · Poly</div></div>
+            <div class="tag" style="background:rgba(159,206,227,0.1);color:var(--poly)">Follow</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;cursor:pointer">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--taly),var(--muse));display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--bg);font-weight:500">C</div>
+            <div style="flex:1"><div style="font-size:13px">celeste.m</div><div style="font-size:11px;color:var(--text3)">Performance · Taly</div></div>
+            <div class="tag" style="background:rgba(231,232,103,0.1);color:var(--taly)">Follow</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DISCOVER PAGE -->
+<div class="page" id="page-discover">
+  <div class="discover-page">
+    <div class="page-header">
+      <h1 class="serif">Discover</h1>
+      <p>Curated creative work from the Muse community — music, art, and performance.</p>
+    </div>
+    <div class="discover-filters">
+      <div class="filter-pill active">All</div>
+      <div class="filter-pill">Music</div>
+      <div class="filter-pill">Visual</div>
+      <div class="filter-pill">Performance</div>
+      <div class="filter-pill">Epy</div>
+      <div class="filter-pill">Poly</div>
+      <div class="filter-pill">Taly</div>
+      <div class="filter-pill">Challenges</div>
+      <div class="filter-pill">Editor's Picks</div>
+    </div>
+    <div class="discover-masonry">
+      <div class="discover-item">
+        <div class="discover-artwork" style="height:220px;background:linear-gradient(135deg,rgba(243,112,78,0.15),var(--bg3))">
+          <div class="discover-artwork-bg" style="background:radial-gradient(circle,rgba(243,112,78,0.2),transparent 70%)"></div>
+          <span style="position:relative;font-size:48px">🎵</span>
+        </div>
+        <div class="discover-info">
+          <div class="tag" style="background:rgba(243,112,78,0.1);color:var(--epy);margin-bottom:8px">Music</div>
+          <h4>Frequency of Longing</h4>
+          <p>@marlene.v · 142 ♡</p>
+        </div>
+      </div>
+      <div class="discover-item">
+        <div class="discover-artwork" style="height:160px;background:linear-gradient(135deg,rgba(159,206,227,0.15),var(--bg3))">
+          <div class="discover-artwork-bg" style="background:radial-gradient(circle,rgba(159,206,227,0.25),transparent 70%)"></div>
+          <span style="position:relative;font-size:40px">🎨</span>
+        </div>
+        <div class="discover-info">
+          <div class="tag" style="background:rgba(159,206,227,0.1);color:var(--poly);margin-bottom:8px">Visual Art</div>
+          <h4>Chroma Study VI</h4>
+          <p>@iris.w · 98 ♡</p>
+        </div>
+      </div>
+      <div class="discover-item">
+        <div class="discover-artwork" style="height:180px;background:linear-gradient(135deg,rgba(231,232,103,0.12),var(--bg3))">
+          <div class="discover-artwork-bg" style="background:radial-gradient(circle,rgba(231,232,103,0.2),transparent 70%)"></div>
+          <span style="position:relative;font-size:44px">🎭</span>
+        </div>
+        <div class="discover-info">
+          <div class="tag" style="background:rgba(231,232,103,0.1);color:var(--taly);margin-bottom:8px">Performance</div>
+          <h4>The Weight of Air</h4>
+          <p>@celeste.m · 211 ♡</p>
+        </div>
+      </div>
+      <div class="discover-item">
+        <div class="discover-artwork" style="height:200px;background:linear-gradient(135deg,rgba(197,179,215,0.12),var(--bg3))">
+          <div class="discover-artwork-bg" style="background:radial-gradient(circle,rgba(197,179,215,0.2),transparent 70%)"></div>
+          <span style="position:relative;font-size:44px">🎸</span>
+        </div>
+        <div class="discover-info">
+          <div class="tag" style="background:rgba(197,179,215,0.1);color:var(--muse);margin-bottom:8px">Music · Editor's Pick</div>
+          <h4>Resonance Chain</h4>
+          <p>@thomas.r · 304 ♡</p>
+        </div>
+      </div>
+      <div class="discover-item">
+        <div class="discover-artwork" style="height:140px;background:linear-gradient(135deg,rgba(159,206,227,0.12),var(--bg3))">
+          <div class="discover-artwork-bg" style="background:radial-gradient(circle at 70%,rgba(159,206,227,0.2),transparent 70%)"></div>
+          <span style="position:relative;font-size:36px">🖼️</span>
+        </div>
+        <div class="discover-info">
+          <div class="tag" style="background:rgba(159,206,227,0.1);color:var(--poly);margin-bottom:8px">Visual</div>
+          <h4>Liminal Space #3</h4>
+          <p>@soren.h · 89 ♡</p>
+        </div>
+      </div>
+      <div class="discover-item">
+        <div class="discover-artwork" style="height:190px;background:linear-gradient(135deg,rgba(243,112,78,0.1),rgba(231,232,103,0.06),var(--bg3))">
+          <div class="discover-artwork-bg" style="background:radial-gradient(circle,rgba(243,112,78,0.15),transparent 70%)"></div>
+          <span style="position:relative;font-size:44px">🎹</span>
+        </div>
+        <div class="discover-info">
+          <div class="tag" style="background:rgba(243,112,78,0.1);color:var(--epy);margin-bottom:8px">Music · Challenge</div>
+          <h4>Minor Thirds at 3am</h4>
+          <p>@kai.s · 167 ♡</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHALLENGES PAGE -->
+<div class="page" id="page-challenges">
+  <div class="challenges-page">
+    <div class="page-header">
+      <div class="section-title" style="margin-bottom:20px">June 2026</div>
+      <h1 class="serif">Monthly<br><em>Challenges</em></h1>
+      <p>Three companions. Three invitations. One month to create something that matters.</p>
+    </div>
+    <div class="challenges-grid">
+      <div class="challenge-card" onclick="showPage('epy')">
+        <div class="challenge-card-top" style="background:linear-gradient(135deg,rgba(243,112,78,0.12),var(--bg3))">
+          <div class="big-letter" style="color:var(--epy)">e</div>
+          <div class="challenge-badge" style="background:rgba(243,112,78,0.15);color:var(--epy)">♪ Epy Challenge</div>
+        </div>
+        <div class="challenge-card-body">
+          <h3>Frequency of Longing</h3>
+          <p>Create a piece that captures the quality of longing — the ache between what is and what could be. Any form, any instrument, any approach.</p>
+          <div class="challenge-meta">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="challenge-submissions">
+                <div class="sub-avatar" style="background:rgba(243,112,78,0.2);color:var(--epy)">M</div>
+                <div class="sub-avatar" style="background:rgba(243,112,78,0.15);color:var(--epy)">K</div>
+                <div class="sub-avatar" style="background:rgba(243,112,78,0.1);color:var(--epy)">T</div>
+              </div>
+              <span>47 submissions</span>
+            </div>
+            <span>9 days left</span>
+          </div>
+        </div>
+      </div>
+      <div class="challenge-card" onclick="showPage('poly')">
+        <div class="challenge-card-top" style="background:linear-gradient(135deg,rgba(159,206,227,0.12),var(--bg3))">
+          <div class="big-letter" style="color:var(--poly)">p</div>
+          <div class="challenge-badge" style="background:rgba(159,206,227,0.15);color:var(--poly)">◈ Poly Challenge</div>
+        </div>
+        <div class="challenge-card-body">
+          <h3>Shadow & Light</h3>
+          <p>Explore the dialogue between shadow and light in your visual work. Photography, painting, digital — the medium is yours.</p>
+          <div class="challenge-meta">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="challenge-submissions">
+                <div class="sub-avatar" style="background:rgba(159,206,227,0.2);color:var(--poly)">S</div>
+                <div class="sub-avatar" style="background:rgba(159,206,227,0.15);color:var(--poly)">I</div>
+                <div class="sub-avatar" style="background:rgba(159,206,227,0.1);color:var(--poly)">A</div>
+              </div>
+              <span>31 submissions</span>
+            </div>
+            <span>9 days left</span>
+          </div>
+        </div>
+      </div>
+      <div class="challenge-card" onclick="showPage('taly')">
+        <div class="challenge-card-top" style="background:linear-gradient(135deg,rgba(231,232,103,0.10),var(--bg3))">
+          <div class="big-letter" style="color:var(--taly)">t</div>
+          <div class="challenge-badge" style="background:rgba(231,232,103,0.12);color:var(--taly)">✦ Taly Challenge</div>
+        </div>
+        <div class="challenge-card-body">
+          <h3>Before the Storm</h3>
+          <p>Perform the moment of stillness before everything changes. Monologue, movement, or both — embody the threshold.</p>
+          <div class="challenge-meta">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="challenge-submissions">
+                <div class="sub-avatar" style="background:rgba(231,232,103,0.2);color:var(--taly)">C</div>
+                <div class="sub-avatar" style="background:rgba(231,232,103,0.15);color:var(--taly)">J</div>
+                <div class="sub-avatar" style="background:rgba(231,232,103,0.1);color:var(--taly)">N</div>
+              </div>
+              <span>22 submissions</span>
+            </div>
+            <span>9 days left</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:60px">
+      <div class="section-title">Past challenge highlights</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all 0.2s" onmouseover="this.style.borderColor='rgba(197,179,215,0.25)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:8px">May 2026 · Epy</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;margin-bottom:6px">Thresholds</div>
+          <div style="font-size:12px;color:var(--text2)">61 entries · Winner: @marlene.v</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all 0.2s" onmouseover="this.style.borderColor='rgba(197,179,215,0.25)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:8px">May 2026 · Poly</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;margin-bottom:6px">Negative Space</div>
+          <div style="font-size:12px;color:var(--text2)">44 entries · Winner: @iris.w</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all 0.2s" onmouseover="this.style.borderColor='rgba(197,179,215,0.25)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:8px">May 2026 · Taly</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;margin-bottom:6px">Borrowed Voice</div>
+          <div style="font-size:12px;color:var(--text2)">28 entries · Winner: @celeste.m</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all 0.2s" onmouseover="this.style.borderColor='rgba(197,179,215,0.25)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:8px">April 2026 · All</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;margin-bottom:6px">Archive ›</div>
+          <div style="font-size:12px;color:var(--text2)">Browse all past challenges</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EPY PAGE -->
+<div class="page" id="page-epy">
+  <div class="companion-hero">
+    <div class="companion-bg-orb" style="background:var(--epy)"></div>
+    <div class="tag" style="background:rgba(243,112,78,0.12);color:var(--epy);margin-bottom:24px;font-size:12px;padding:6px 16px;border-radius:20px;display:inline-block">♪ Your Musical Companion</div>
+    <h1 style="color:var(--epy)">epy</h1>
+    <p>Epy listens to what you create and helps you hear what you can't yet name. For musicians, composers, and sound artists.</p>
+    <button class="btn-large primary" style="background:var(--epy);color:var(--bg)" onclick="showPage('upload')">Create with Epy</button>
+  </div>
+  <div class="companion-content">
+    <div class="companion-grid">
+      <div class="companion-card" style="border-color:rgba(243,112,78,0.2)">
+        <div class="companion-stat" style="color:var(--epy)">Listens</div>
+        <h3>Musical Attunement</h3>
+        <p>Epy tracks your musical patterns across uploads — rhythm, harmony, structure — and reflects insights back without judgment.</p>
+      </div>
+      <div class="companion-card">
+        <div class="companion-stat" style="color:var(--epy)">Guides</div>
+        <h3>Creative Prompting</h3>
+        <p>Each month, Epy poses a musical question — an invitation to explore a feeling, a texture, a new territory in sound.</p>
+      </div>
+      <div class="companion-card">
+        <div class="companion-stat" style="color:var(--epy)">Connects</div>
+        <h3>Community Resonance</h3>
+        <p>Epy surfaces other musicians working in adjacent emotional and sonic territory. Not algorithmic — intuitive.</p>
+      </div>
+    </div>
+    <div class="section-title" style="margin-bottom:24px">Community work with Epy</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <div style="background:var(--surface);border:1px solid rgba(243,112,78,0.15);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all 0.3s" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+        <div style="height:160px;background:linear-gradient(135deg,rgba(243,112,78,0.2),var(--bg3));display:flex;align-items:center;justify-content:center;font-size:48px">🎵</div>
+        <div style="padding:16px"><h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:4px">Midnight Resonance</h3><p style="font-size:12px;color:var(--text2)">@marlene.v · Ambient · 7 min</p></div>
+      </div>
+      <div style="background:var(--surface);border:1px solid rgba(243,112,78,0.15);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all 0.3s" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+        <div style="height:160px;background:linear-gradient(135deg,rgba(243,112,78,0.15),rgba(197,179,215,0.08),var(--bg3));display:flex;align-items:center;justify-content:center;font-size:48px">🎹</div>
+        <div style="padding:16px"><h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:4px">Minor Thirds at 3am</h3><p style="font-size:12px;color:var(--text2)">@kai.s · Piano · 4 min</p></div>
+      </div>
+      <div style="background:var(--surface);border:1px solid rgba(243,112,78,0.15);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all 0.3s" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+        <div style="height:160px;background:linear-gradient(135deg,rgba(243,112,78,0.18),var(--bg3));display:flex;align-items:center;justify-content:center;font-size:48px">🎸</div>
+        <div style="padding:16px"><h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:4px">Resonance Chain</h3><p style="font-size:12px;color:var(--text2)">@thomas.r · Guitar · 6 min</p></div>
+      </div>
+    </div>
+    <div style="background:rgba(243,112,78,0.06);border:1px solid rgba(243,112,78,0.15);border-radius:var(--radius-lg);padding:32px;margin-top:40px">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--epy);margin-bottom:16px">Epy insight · for you</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;line-height:1.6;color:var(--text)">"Epy noticed your rhythm consistency improving across your last three uploads. There's a growing confidence in how you let silence breathe."</p>
+    </div>
+  </div>
+</div>
+
+<!-- POLY PAGE -->
+<div class="page" id="page-poly">
+  <div class="companion-hero">
+    <div class="companion-bg-orb" style="background:var(--poly)"></div>
+    <div class="tag" style="background:rgba(159,206,227,0.12);color:var(--poly);margin-bottom:24px;font-size:12px;padding:6px 16px;border-radius:20px;display:inline-block">◈ Your Visual Companion</div>
+    <h1 style="color:var(--poly)">poly</h1>
+    <p>Poly sees how you compose, what you illuminate, and what you leave in shadow. For visual artists, photographers, and designers.</p>
+    <button class="btn-large primary" style="background:var(--poly);color:var(--bg)" onclick="showPage('upload')">Create with Poly</button>
+  </div>
+  <div class="companion-content">
+    <div class="companion-grid">
+      <div class="companion-card" style="border-color:rgba(159,206,227,0.2)">
+        <div class="companion-stat" style="color:var(--poly)">Sees</div>
+        <h3>Visual Pattern Recognition</h3>
+        <p>Poly observes compositional patterns, color relationships, and tonal choices across your body of work.</p>
+      </div>
+      <div class="companion-card">
+        <div class="companion-stat" style="color:var(--poly)">Suggests</div>
+        <h3>Aesthetic Expansion</h3>
+        <p>Gentle nudges toward unexplored territory — higher contrast, looser geometry, deeper shadow studies.</p>
+      </div>
+      <div class="companion-card">
+        <div class="companion-stat" style="color:var(--poly)">Curates</div>
+        <h3>Inspired Collections</h3>
+        <p>Poly surfaces works from the community and beyond that speak to what you're developing in your practice.</p>
+      </div>
+    </div>
+    <div class="section-title" style="margin-bottom:24px">Community work with Poly</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <div style="background:var(--surface);border:1px solid rgba(159,206,227,0.15);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all 0.3s" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+        <div style="height:160px;background:linear-gradient(135deg,rgba(159,206,227,0.2),var(--bg3));display:flex;align-items:center;justify-content:center;font-size:48px">🎨</div>
+        <div style="padding:16px"><h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:4px">Liminal Space #3</h3><p style="font-size:12px;color:var(--text2)">@soren.h · Photography</p></div>
+      </div>
+      <div style="background:var(--surface);border:1px solid rgba(159,206,227,0.15);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all 0.3s" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+        <div style="height:160px;background:linear-gradient(135deg,rgba(159,206,227,0.15),rgba(197,179,215,0.08),var(--bg3));display:flex;align-items:center;justify-content:center;font-size:48px">🖼️</div>
+        <div style="padding:16px"><h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:4px">Chroma Study VI</h3><p style="font-size:12px;color:var(--text2)">@iris.w · Painting</p></div>
+      </div>
+      <div style="background:var(--surface);border:1px solid rgba(159,206,227,0.15);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all 0.3s" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+        <div style="height:160px;background:linear-gradient(135deg,rgba(159,206,227,0.18),var(--bg3));display:flex;align-items:center;justify-content:center;font-size:48px">📷</div>
+        <div style="padding:16px"><h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:4px">Negative Space</h3><p style="font-size:12px;color:var(--text2)">@yuna.k · Digital Art</p></div>
+      </div>
+    </div>
+    <div style="background:rgba(159,206,227,0.06);border:1px solid rgba(159,206,227,0.15);border-radius:var(--radius-lg);padding:32px;margin-top:40px">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--poly);margin-bottom:16px">Poly insight · for you</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;line-height:1.6;color:var(--text)">"Poly suggests exploring higher contrast in your mid-tones. Your compositions show a tendency toward the luminous — try letting the shadows be as expressive."</p>
+    </div>
+  </div>
+</div>
+
+<!-- TALY PAGE -->
+<div class="page" id="page-taly">
+  <div class="companion-hero">
+    <div class="companion-bg-orb" style="background:var(--taly)"></div>
+    <div class="tag" style="background:rgba(231,232,103,0.1);color:var(--taly);margin-bottom:24px;font-size:12px;padding:6px 16px;border-radius:20px;display:inline-block">✦ Your Performance Companion</div>
+    <h1 style="color:var(--taly)">taly</h1>
+    <p>Taly witnesses what you embody, what you risk, and what you hold back. For performers, actors, and movement artists.</p>
+    <button class="btn-large primary" style="background:var(--taly);color:var(--bg)" onclick="showPage('upload')">Create with Taly</button>
+  </div>
+  <div class="companion-content">
+    <div class="companion-grid">
+      <div class="companion-card" style="border-color:rgba(231,232,103,0.15)">
+        <div class="companion-stat" style="color:var(--taly)">Witnesses</div>
+        <h3>Presence & Risk</h3>
+        <p>Taly recognizes moments of genuine emotional exposure and marks them as the raw material of strong performance.</p>
+      </div>
+      <div class="companion-card">
+        <div class="companion-stat" style="color:var(--taly)">Encourages</div>
+        <h3>Emotional Expansion</h3>
+        <p>Gentle pressure toward fuller expression — Taly notices when you pull back and offers an invitation to go further.</p>
+      </div>
+      <div class="companion-card">
+        <div class="companion-stat" style="color:var(--taly)">Reflects</div>
+        <h3>Body of Work</h3>
+        <p>Across your uploads, Taly tracks how your performance vocabulary is evolving — recurring gestures, emotional territories.</p>
+      </div>
+    </div>
+    <div class="section-title" style="margin-bottom:24px">Community work with Taly</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <div style="background:var(--surface);border:1px solid rgba(231,232,103,0.12);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all 0.3s" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+        <div style="height:160px;background:linear-gradient(135deg,rgba(231,232,103,0.15),var(--bg3));display:flex;align-items:center;justify-content:center;font-size:48px">🎭</div>
+        <div style="padding:16px"><h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:4px">The Weight of Air</h3><p style="font-size:12px;color:var(--text2)">@celeste.m · Monologue</p></div>
+      </div>
+      <div style="background:var(--surface);border:1px solid rgba(231,232,103,0.12);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all 0.3s" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+        <div style="height:160px;background:linear-gradient(135deg,rgba(231,232,103,0.12),rgba(197,179,215,0.06),var(--bg3));display:flex;align-items:center;justify-content:center;font-size:48px">💃</div>
+        <div style="padding:16px"><h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:4px">Borrowed Voice</h3><p style="font-size:12px;color:var(--text2)">@jeanne.d · Movement</p></div>
+      </div>
+      <div style="background:var(--surface);border:1px solid rgba(231,232,103,0.12);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all 0.3s" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+        <div style="height:160px;background:linear-gradient(135deg,rgba(231,232,103,0.18),var(--bg3));display:flex;align-items:center;justify-content:center;font-size:48px">🎬</div>
+        <div style="padding:16px"><h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:4px">Before the Storm</h3><p style="font-size:12px;color:var(--text2)">@nadia.v · Performance</p></div>
+      </div>
+    </div>
+    <div style="background:rgba(231,232,103,0.04);border:1px solid rgba(231,232,103,0.12);border-radius:var(--radius-lg);padding:32px;margin-top:40px">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--taly);margin-bottom:16px">Taly insight · for you</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;line-height:1.6;color:var(--text)">"Taly encourages stronger emotional expression in the closing moments of your performances. You arrive at the threshold — consider what happens when you step through."</p>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE PAGE -->
+<div class="page" id="page-profile">
+  <div class="profile-page">
+    <div class="profile-header">
+      <div class="profile-avatar">A</div>
+      <div>
+        <div class="companion-badge" style="border-color:rgba(243,112,78,0.4);color:var(--epy)">♪ Epy companion</div>
+        <h1 class="serif">Ariana Chen</h1>
+        <p>Musician & composer based in Berlin. I work in ambient, neo-classical, and electronic forms. Currently exploring silence as composition.</p>
+        <div class="profile-meta">
+          <div class="profile-stat"><strong>47</strong><span>Works</span></div>
+          <div class="profile-stat"><strong>1.2k</strong><span>Admirers</span></div>
+          <div class="profile-stat"><strong>12</strong><span>Challenges</span></div>
+          <div class="profile-stat"><strong>834</strong><span>Hearts</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-title" style="margin-bottom:20px">Portfolio</div>
+    <div class="profile-grid">
+      <div class="profile-work">
+        <div class="profile-work-inner" style="background:linear-gradient(135deg,rgba(243,112,78,0.2),var(--bg3))">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle,rgba(243,112,78,0.15),transparent 70%)"></div>
+          <span style="position:relative;font-size:32px">🎵</span>
+        </div>
+      </div>
+      <div class="profile-work">
+        <div class="profile-work-inner" style="background:linear-gradient(135deg,rgba(197,179,215,0.15),var(--bg3))">
+          <span style="font-size:32px">🎹</span>
+        </div>
+      </div>
+      <div class="profile-work">
+        <div class="profile-work-inner" style="background:linear-gradient(135deg,rgba(243,112,78,0.12),rgba(231,232,103,0.06),var(--bg3))">
+          <span style="font-size:32px">🎸</span>
+        </div>
+      </div>
+      <div class="profile-work">
+        <div class="profile-work-inner" style="background:linear-gradient(135deg,rgba(197,179,215,0.2),var(--bg3))">
+          <span style="font-size:32px">🎻</span>
+        </div>
+      </div>
+      <div class="profile-work">
+        <div class="profile-work-inner" style="background:linear-gradient(135deg,rgba(243,112,78,0.18),var(--bg3))">
+          <span style="font-size:32px">🥁</span>
+        </div>
+      </div>
+      <div class="profile-work">
+        <div class="profile-work-inner" style="background:linear-gradient(135deg,rgba(159,206,227,0.12),var(--bg3))">
+          <span style="font-size:32px">🎺</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:40px">
+      <div class="section-title" style="margin-bottom:20px">Challenge history</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--epy)"></div>
+            <div><div style="font-size:13px">Frequency of Longing</div><div style="font-size:11px;color:var(--text3)">June 2026 · Epy</div></div>
+          </div>
+          <div class="tag" style="background:rgba(243,112,78,0.1);color:var(--epy)">Submitted</div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--epy)"></div>
+            <div><div style="font-size:13px">Thresholds</div><div style="font-size:11px;color:var(--text3)">May 2026 · Epy</div></div>
+          </div>
+          <div class="tag" style="background:rgba(197,179,215,0.1);color:var(--muse)">🏆 Winner</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UPLOAD PAGE -->
+<div class="page" id="page-upload">
+  <div class="upload-page">
+    <div class="section-title" style="margin-bottom:20px">New creation</div>
+    <h1 class="serif">Share your<br><em>work</em></h1>
+    <p>Add something to the community. Be honest, be generous, be specific.</p>
+    <div class="upload-type-select">
+      <div class="type-option selected" id="type-music" onclick="selectType('music')">
+        <div class="type-option-icon">🎵</div>
+        <p>Music</p>
+      </div>
+      <div class="type-option" id="type-visual" onclick="selectType('visual')">
+        <div class="type-option-icon">🎨</div>
+        <p>Visual Art</p>
+      </div>
+      <div class="type-option" id="type-performance" onclick="selectType('performance')">
+        <div class="type-option-icon">🎭</div>
+        <p>Performance</p>
+      </div>
+    </div>
+    <div class="upload-zone" id="upload-zone">
+      <div class="upload-zone-icon" id="upload-icon">🎵</div>
+      <h3>Drop your file here</h3>
+      <p>or click to browse · MP3, WAV, FLAC, M4A</p>
+    </div>
+    <div class="form-group">
+      <label>Title</label>
+      <input class="form-input" type="text" placeholder="Give your work a name">
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea class="form-input" placeholder="Say something about this piece — the process, the feeling, the question it's asking..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Tags</label>
+      <input class="form-input" type="text" placeholder="ambient, grief, improvised, ...">
+    </div>
+    <div class="form-group">
+      <label>Companion</label>
+      <div class="companion-select">
+        <div class="comp-opt epy selected" id="comp-epy" onclick="selectComp('epy')">♪ Epy</div>
+        <div class="comp-opt poly" id="comp-poly" onclick="selectComp('poly')">◈ Poly</div>
+        <div class="comp-opt taly" id="comp-taly" onclick="selectComp('taly')">✦ Taly</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Submit to challenge</label>
+      <select class="form-input">
+        <option value="">No challenge submission</option>
+        <option>Epy: Frequency of Longing (June 2026)</option>
+        <option>Poly: Shadow & Light (June 2026)</option>
+        <option>Taly: Before the Storm (June 2026)</option>
+      </select>
+    </div>
+    <button class="btn-submit" style="margin-top:8px" onclick="showPage('home')">Publish to community</button>
+  </div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div class="page" id="page-login">
+  <div class="login-page">
+    <div class="login-card">
+      <div style="text-align:center;margin-bottom:24px">
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+            <ellipse cx="14" cy="14" rx="12" ry="11" stroke="#c5b3d7" stroke-width="1.5"/>
+            <circle cx="14" cy="14" r="3" fill="#c5b3d7"/>
+          </svg>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--muse);font-weight:300">muse</span>
+        </div>
+      </div>
+      <h1 class="serif">Welcome<br><em>back</em></h1>
+      <p>Sign in to your creative space</p>
+      <button class="btn-google">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Continue with Google
+      </button>
+      <div class="divider">or</div>
+      <div class="form-group">
+        <label>Email</label>
+        <input class="form-input" type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input class="form-input" type="password" placeholder="••••••••">
+      </div>
+      <button class="btn-submit" onclick="showPage('home')">Enter the community</button>
+      <div class="login-switch">
+        New to Muse? <a onclick="showPage('home')">Create your space →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg){pg.classList.add('active');window.scrollTo(0,0)}
+  const nl=document.getElementById('nav-'+id);
+  if(nl)nl.classList.add('active');
+}
+function selectType(t){
+  document.querySelectorAll('.type-option').forEach(o=>o.classList.remove('selected'));
+  document.getElementById('type-'+t).classList.add('selected');
+  const icons={music:'🎵',visual:'🎨',performance:'🎭'};
+  const hints={music:'MP3, WAV, FLAC, M4A',visual:'JPG, PNG, GIF, WEBP',performance:'MP4, MOV, WEBM'};
+  document.getElementById('upload-icon').textContent=icons[t];
+  document.querySelector('.upload-zone p').textContent='or click to browse · '+hints[t];
+}
+function selectComp(c){
+  document.querySelectorAll('.comp-opt').forEach(o=>o.classList.remove('selected'));
+  document.getElementById('comp-'+c).classList.add('selected');
+}
+document.querySelectorAll('.filter-pill').forEach(p=>{
+  p.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
